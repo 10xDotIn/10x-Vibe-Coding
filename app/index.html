@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10x Vibe Coding — Command Center</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+</head>
+<body>
+    <!-- Onboarding Modal -->
+    <div id="onboarding-modal" class="modal-overlay">
+        <div class="modal-card onboarding-card">
+            <div class="modal-glow"></div>
+            <h1 class="logo-text">10x</h1>
+            <h2>Vibe Coding</h2>
+            <p class="tagline">4 Weeks. 8 Live Sessions. Ship 4 AI-Powered Apps.</p>
+            <div class="onboarding-form">
+                <label for="user-name-input">What's your name?</label>
+                <input type="text" id="user-name-input" placeholder="Enter your name" maxlength="40" autocomplete="off">
+                <button id="start-btn" class="btn-primary" disabled>Start My Journey</button>
+            </div>
+            <p class="powered-by">by <strong>10x.in</strong></p>
+        </div>
+    </div>
+
+    <!-- Share Card Modal -->
+    <div id="share-modal" class="modal-overlay hidden">
+        <div class="share-modal-content">
+            <button id="close-share" class="close-btn">&times;</button>
+            <div id="share-card-container"></div>
+            <div class="share-actions">
+                <button id="download-card" class="btn-primary">Download as PNG</button>
+                <button id="share-linkedin" class="btn-secondary">Share on LinkedIn</button>
+                <a href="https://community.10x.in" target="_blank" class="btn-secondary">Post in 10x Community</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div id="video-modal" class="modal-overlay hidden">
+        <div class="video-modal-content">
+            <button id="close-video" class="close-btn">&times;</button>
+            <div id="video-embed-area"></div>
+        </div>
+    </div>
+
+    <!-- Certificate Modal -->
+    <div id="certificate-modal" class="modal-overlay hidden">
+        <div class="share-modal-content">
+            <button id="close-certificate" class="close-btn">&times;</button>
+            <div id="certificate-container"></div>
+            <div class="share-actions">
+                <button id="download-certificate" class="btn-primary">Download Certificate</button>
+                <button id="cert-share-linkedin" class="btn-secondary">Share on LinkedIn</button>
+                <a href="https://community.10x.in" target="_blank" class="btn-secondary">Post in 10x Community</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="hidden">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <h1 class="logo-text-sm">10x</h1>
+                <span class="header-title">Vibe Coding</span>
+            </div>
+            <div class="header-right">
+                <span id="header-name" class="user-badge"></span>
+                <button id="edit-name-btn" class="icon-btn" title="Edit name">&#9998;</button>
+            </div>
+        </header>
+
+        <!-- Progress Overview -->
+        <section class="progress-overview">
+            <div class="progress-stats">
+                <div class="stat-card">
+                    <span class="stat-number" id="total-completed">0</span>
+                    <span class="stat-label">Completed</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="total-remaining">24</span>
+                    <span class="stat-label">Remaining</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="sessions-done">0</span>
+                    <span class="stat-label">Sessions Done</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="projects-done">0</span>
+                    <span class="stat-label">Projects Shipped</span>
+                </div>
+            </div>
+            <div class="overall-progress">
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="overall-bar" style="width: 0%"></div>
+                </div>
+                <span class="progress-pct" id="overall-pct">0%</span>
+            </div>
+        </section>
+
+        <!-- Week Tabs -->
+        <nav class="week-tabs">
+            <button class="week-tab active" data-week="1">
+                <span class="tab-week">Week 1</span>
+                <span class="tab-theme">Your First App</span>
+            </button>
+            <button class="week-tab" data-week="2">
+                <span class="tab-week">Week 2</span>
+                <span class="tab-theme">AI Chatbot</span>
+            </button>
+            <button class="week-tab" data-week="3">
+                <span class="tab-week">Week 3</span>
+                <span class="tab-theme">Power Tools</span>
+            </button>
+            <button class="week-tab" data-week="4">
+                <span class="tab-week">Week 4</span>
+                <span class="tab-theme">The Capstone</span>
+            </button>
+        </nav>
+
+        <!-- Week Content Panels -->
+        <main id="week-content"></main>
+
+        <!-- Completion Banner -->
+        <section id="completion-banner" class="hidden">
+            <div class="completion-inner">
+                <h2>VIBE CODER!</h2>
+                <p>All 24 items complete. You are a <strong>10x Vibe Coder</strong>.</p>
+                <div class="completion-actions">
+                    <button id="view-certificate" class="btn-primary">View Certificate</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>10x Vibe Coding by <a href="https://10x.in" target="_blank">10x.in</a> | <a href="https://community.10x.in" target="_blank">Join the Community</a></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
